@@ -21,18 +21,21 @@ The benchmark covers four kinds of tools:
 - **Syscall interception tools**, which observe the program while it runs.
 - **LLM-assisted generation**, where a language model produces the CBOM from the code.
 
-## What is Vanetza?
+## What is Vanetza and why it was chosen
 
 Vanetza is a C++ implementation of an ETSI C-ITS (V2X) stack, the communication software used by connected vehicles
 and roadside units. This repository contains the Vanetza-NAP version of it.
 
 It was chosen because:
-- It is safety-critical. Vehicles and roadside units use Vanetza-style stacks to broadcast safety messages such as awareness and hazard warnings. Receivers must
-  be able to trust where a message came from, so the cryptography directly affects road safety.
+
 - Its security code signs and verifies messages with ECDSA (NIST P-256) and SHA-256, a small cryptographic surface
   that can be inventoried by hand and used as a reference.
 - It has two interchangeable cryptographic backends, OpenSSL and Crypto++, selected at build time. A tool that only
   knows one library will miss the other.
+- Part of the code depends on build configuration (preprocessor `#if` branches), which a tool may or may not take
+  into account.
+- It contains a large amount of generated ASN.1 code without cryptographic primitives, which tools must cope with.
+  It is excluded from the scope.
 
 ## Structure of the CBOM part
 
@@ -43,7 +46,6 @@ runs its experiments.
 cbom/
   <tool>/
     run.py          installs the tool and runs the experiments
-    README.md       notes on the tool
     results/
       <experiment>/cbom.json
     work/           downloads, builds and logs (not committed)
@@ -68,13 +70,16 @@ INSTALL_DEPS=1 ./run.py              # install everything, then run all experime
 ./run.py experiments                 # experiments only
 ```
 
-`INSTALL_DEPS=1` installs missing packages with `apt install`. Docker must already be installed.
+`INSTALL_DEPS=1` installs missing Java, Maven, git, unzip and the OpenSSL and Crypto++ headers with `apt`.
+Docker must already be installed.
 
 ## Implemented tools
 
+Only one tool is implemented so far.
+
 ### sonar-cryptography
 
-#### Installation and run script breakdown
+#### What the script does
 
 `cbom/sonar-cryptography/run.py`:
 
@@ -88,28 +93,26 @@ INSTALL_DEPS=1 ./run.py              # install everything, then run all experime
 8. Prints the evidence found by each experiment (component, file, line) and writes `results/evidence.csv` and
    `results/comparison.md`.
 
-#### Why this tool?
+#### Why this tool
 
 - It is open source and developed in the CBOMkit project.
 - It produces standard CycloneDX CBOMs with file and line evidence.
 - Its C/C++ support (pull request #377) targets the kind of system used in this benchmark.
 
-#### Experiments
+#### Experiments and why
 
-The tool analyses C/C++ through a preprocessor, so the result can depend on the defines and on which files are
-scanned. Each experiment tests one of these factors.
+The tool analyses C/C++ through a preprocessor, so the result can depend on the defines. All three experiments
+scan the same files and change only the defines.
 
 | Experiment | Files scanned | Defines | Why |
 |---|---|---|---|
-| E1-full-baseline | `vanetza/security`, `tools/certify`, `tools/socktap` | OpenSSL, Crypto++, `OPENSSL_API_COMPAT 0x10101000L` | Reference run with a realistic build configuration (OpenSSL 1.1.1, as in the Docker image). |
-| E2-full-cryptopp-defines | same | Crypto++ only | Checks whether the preprocessor configuration changes the CBOM. |
-| E3-cryptopp-files-only | Crypto++ files only | Crypto++ | Checks whether the plugin finds anything in the Crypto++ code. |
-| E4-openssl-files-only | OpenSSL files only | OpenSSL, `0x10101000L` | Checks whether a narrow scan gives the same CBOM as the full one. |
-| E5-openssl-files-legacy | OpenSSL files only | OpenSSL, `0x10000000L` | Checks whether `OPENSSL_API_COMPAT` (OpenSSL 1.0 versus 1.1 code paths) changes the result. |
+| E1-baseline | `vanetza/security`, `tools/certify`, `tools/socktap` | OpenSSL, Crypto++, `OPENSSL_API_COMPAT 0x10101000L` | The reference result with a realistic build configuration (OpenSSL 1.1.1, as in the Docker image). |
+| E2-legacy | same | OpenSSL, Crypto++, `OPENSSL_API_COMPAT 0x10000000L` | Does `OPENSSL_API_COMPAT` (OpenSSL 1.0 versus 1.1 code paths) change the CBOM? |
+| E3-sanity-defines | same | Crypto++, `0x10101000L` (no OpenSSL define) | Sanity check: do the defines change what is analysed? Only `sha.cpp` should differ from E1. |
 
 #### Sources
 
 - sonar-cryptography: <https://github.com/cbomkit/sonar-cryptography> (C/C++ support: pull request #377)
-- SonarQube Community Build, started with Docker Compose from the plugin repository: <https://hub.docker.com/_/sonarqube>
+- SonarQube Community Build, started with Docker Compose from the plugin repository: <https://hub.docker.com/_/sonarqube> ([docs](https://docs.sonarsource.com/sonarqube-community-build))
 - SonarScanner CLI 8.5.0.16571, from `binaries.sonarsource.com`
 - CycloneDX CBOM: <https://cyclonedx.org/capabilities/cbom/>

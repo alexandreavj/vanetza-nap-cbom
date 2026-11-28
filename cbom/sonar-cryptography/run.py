@@ -7,7 +7,7 @@ Location: <vanetza>/cbom/sonar-cryptography/run.py
 Usage:    ./run.py [all|setup|experiments]        (default: all)
 Env vars: SONAR_ADMIN_PASSWORD  (else prompted, never stored)
           INSTALL_DEPS=1        apt-install missing tools and headers (needs sudo)
-          ONLY=E1-baseline,E2-openssl111   run a subset of the experiments
+          ONLY=E1-baseline,E3-sanity-defines   run a subset of the experiments
           REBUILD=1             rebuild the plugin   NO_COLOR=1   plain output
 """
 import atexit
@@ -64,22 +64,14 @@ CRYPTOPP = "VANETZA_WITH_CRYPTOPP 1"
 COMPAT_111 = "OPENSSL_API_COMPAT 0x10101000L"  # OpenSSL 1.1.1 code paths (what the Docker image builds)
 COMPAT_10 = "OPENSSL_API_COMPAT 0x10000000L"   # legacy OpenSSL 1.0 code paths
 
-OPENSSL_FILES = ["vanetza/security/backend_openssl.*", "vanetza/security/sha.cpp"]
-CRYPTOPP_FILES = ["vanetza/security/backend_cryptopp.*", "vanetza/security/persistence.*",
-                  "vanetza/security/sha.cpp", "tools/certify/**"]
-
-# Each experiment answers one question. Full-scope scans take ~10 minutes, narrow ones should be quicker.
+# Same scope for all three (SCAN_SOURCES); only the defines change. Each full scan takes ~10 minutes.
 EXPERIMENTS = [
-    Experiment("E1-full-baseline", [OPENSSL, CRYPTOPP, COMPAT_111],
-               "Full scope, realistic build config. The reference result."),
-    Experiment("E2-full-cryptopp-defines", [CRYPTOPP],
-               "Full scope, only Crypto++ defined. Does the preprocessor config change the CBOM?"),
-    Experiment("E3-cryptopp-files-only", [CRYPTOPP],
-               "Only the Crypto++ files. Expect nothing: the plugin has no Crypto++ rules.", CRYPTOPP_FILES),
-    Experiment("E4-openssl-files-only", [OPENSSL, COMPAT_111],
-               "Only the OpenSSL files. Does a narrow scan match the full one (and is it faster)?", OPENSSL_FILES),
-    Experiment("E5-openssl-files-legacy", [OPENSSL, COMPAT_10],
-               "Only the OpenSSL files, OpenSSL 1.0 code paths. Does OPENSSL_API_COMPAT matter?", OPENSSL_FILES),
+    Experiment("E1-baseline", [OPENSSL, CRYPTOPP, COMPAT_111],
+               "OpenSSL + Crypto++ + OpenSSL 1.1.1. The reference result."),
+    Experiment("E2-legacy", [OPENSSL, CRYPTOPP, COMPAT_10],
+               "OpenSSL + Crypto++ + OpenSSL 1.0. Does OPENSSL_API_COMPAT change the CBOM?"),
+    Experiment("E3-sanity-defines", [CRYPTOPP, COMPAT_111],
+               "Crypto++ + OpenSSL 1.1.1, no OpenSSL define. Sanity check: do the defines do anything?"),
 ]
 if os.environ.get("ONLY"):
     wanted = os.environ["ONLY"].split(",")
