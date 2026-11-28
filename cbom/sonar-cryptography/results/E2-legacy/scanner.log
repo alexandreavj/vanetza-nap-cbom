@@ -1,0 +1,129 @@
+19:26:27.780 INFO  Scanner configuration file: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/work/sonar-scanner-cli-8.5.0.16571/conf/sonar-scanner.properties
+19:26:27.783 INFO  Project root configuration file: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/results/E2-legacy/sonar.properties
+19:26:27.792 INFO  SonarScanner CLI 8.5.0.16571
+19:26:27.796 INFO  Linux 7.0.0-44-generic aarch64
+19:26:30.480 INFO  Communicating with SonarQube Community Build 26.1.0.118079
+19:26:30.480 INFO  JRE provisioning: os[linux], arch[aarch64]
+19:26:31.050 INFO  Starting SonarScanner Engine...
+19:26:31.054 INFO  Java 21.0.9 Eclipse Adoptium (64-bit)
+19:26:34.282 INFO  Load global settings
+19:26:34.383 INFO  Load global settings (done) | time=99ms
+19:26:34.383 INFO  Server id: 243B8A4D-AaIjldr1f7xAhPF0w9Fw
+19:26:34.391 INFO  Loading required plugins
+19:26:34.392 INFO  Load plugins index
+19:26:34.422 INFO  Load plugins index (done) | time=29ms
+19:26:34.424 INFO  Load/download plugins
+19:26:34.447 INFO  Load/download plugins (done) | time=23ms
+19:26:34.708 INFO  Process project properties
+19:26:34.716 INFO  Process project properties (done) | time=9ms
+19:26:34.724 INFO  Project key: vanetza-e2-legacy
+19:26:34.725 INFO  Base dir: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom
+19:26:34.725 INFO  Working dir: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/results/E2-legacy/.scannerwork
+19:26:34.733 INFO  Load project settings for component key: 'vanetza-e2-legacy'
+19:26:34.752 INFO  Load project settings for component key: 'vanetza-e2-legacy' (done) | time=19ms
+19:26:34.765 INFO  Load quality profiles
+19:26:34.802 INFO  Load quality profiles (done) | time=36ms
+19:26:34.830 INFO  Load active rules
+19:26:35.055 INFO  Load active rules (done) | time=225ms
+19:26:35.059 INFO  Load analysis cache
+19:26:35.070 INFO  Load analysis cache (404) | time=10ms
+19:26:35.115 INFO  Preprocessing files...
+19:26:35.341 INFO  2 languages detected in 294 preprocessed files (done) | time=224ms
+19:26:35.342 INFO  0 files ignored because of inclusion/exclusion patterns
+19:26:35.342 INFO  1 file ignored because of scm ignore settings
+19:26:35.342 INFO  Loading plugins for detected languages
+19:26:35.343 INFO  Load/download plugins
+19:26:35.356 INFO  Load/download plugins (done) | time=13ms
+19:26:35.371 INFO  Sonar Cryptography initialized in context (SONARQUBE)
+19:26:35.441 INFO  Load project repositories
+19:26:35.501 INFO  Load project repositories (done) | time=60ms
+19:26:35.512 INFO  Indexing files...
+19:26:35.512 INFO  Project configuration:
+19:26:35.513 INFO    Excluded sources: vanetza/asn1/**
+19:26:35.526 INFO  294 files indexed (done) | time=14ms
+19:26:35.527 INFO  Quality profile for cxx: Cryptography
+19:26:35.527 INFO  Quality profile for py: Sonar way
+19:26:35.527 INFO  ------------- Run sensors on module vanetza E2-legacy
+19:26:35.530 INFO  Sonar Cryptography initialized in context (SONARQUBE)
+19:26:35.553 INFO  Load metrics repository
+19:26:35.565 INFO  Load metrics repository (done) | time=12ms
+19:26:35.894 INFO  Sensor IaC hadolint report Sensor [iac]
+19:26:35.895 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+19:26:35.895 INFO  Sensor Java Config Sensor [iac]
+19:26:35.906 INFO  There are no files to be analyzed for the Java language
+19:26:35.907 INFO  Sensor Java Config Sensor [iac] (done) | time=11ms
+19:26:35.907 INFO  Sensor IaC Docker Sensor [iac]
+19:26:35.909 INFO  There are no files to be analyzed for the Docker language
+19:26:35.909 INFO  Sensor IaC Docker Sensor [iac] (done) | time=3ms
+19:26:35.910 INFO  Sensor Python Sensor [python]
+19:26:35.912 WARN  Your code is analyzed as compatible with all Python 3 versions by default. You can get a more precise analysis by setting the exact Python version in your configuration via the parameter "sonar.python.version"
+19:26:35.995 INFO  Starting global symbols computation
+19:26:35.996 INFO  1 source file to be analyzed
+19:26:36.293 INFO  1/1 source file has been analyzed
+19:26:36.294 INFO  Finished step global symbols computation in 298ms
+19:26:36.315 INFO  Starting rules execution
+19:26:36.315 INFO  1 source file to be analyzed
+19:26:37.215 INFO  1/1 source file has been analyzed
+19:26:37.215 INFO  Finished step rules execution in 900ms
+19:26:37.215 INFO  The Python analyzer was able to leverage cached data from previous analyses for 0 out of 1 files. These files were not parsed.
+19:26:37.221 INFO  Sensor Python Sensor [python] (done) | time=1311ms
+19:26:37.222 INFO  Sensor Cobertura Sensor for Python coverage [python]
+19:26:37.367 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=146ms
+19:26:37.368 INFO  Sensor PythonXUnitSensor [python]
+19:26:37.447 INFO  Sensor PythonXUnitSensor [python] (done) | time=80ms
+19:26:37.448 INFO  Sensor Python Dependency Sensor [python]
+19:26:37.452 INFO  Sensor Python Dependency Sensor [python] (done) | time=5ms
+19:26:37.452 INFO  Sensor TextAndSecretsSensor [text]
+19:26:37.464 INFO  Available processors: 4
+19:26:37.465 INFO  Using 4 threads for analysis.
+19:26:37.693 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test", "tests", "mock" or "mocks"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+19:26:37.709 INFO  Start fetching files for the text and secrets analysis
+19:26:37.718 INFO  Using Git CLI to retrieve untracked files
+19:26:37.770 INFO  Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+19:26:37.770 INFO  Starting the text and secrets analysis
+19:26:37.771 INFO  279 source files to be analyzed for the text and secrets analysis
+19:26:38.092 INFO  279/279 source files have been analyzed for the text and secrets analysis
+19:26:38.094 INFO  Sensor TextAndSecretsSensor [text] (done) | time=642ms
+19:26:38.096 INFO  ------------- Run sensors on project
+19:26:38.344 INFO  Sensor CXX [crypto]
+19:28:22.821 INFO  Detected (Signature) ECDSA
+19:28:22.827 INFO  Detected (MessageDigest) SHA-256
+19:31:55.122 INFO  Detected (MessageDigest) SHA-256
+19:36:24.278 INFO  Sensor CXX [crypto] (done) | time=585930ms
+19:36:24.279 INFO  Sensor Zero Coverage Sensor
+19:36:24.312 INFO  Sensor Zero Coverage Sensor (done) | time=38ms
+19:36:24.312 INFO  ------------- Gather SCA dependencies on project
+19:36:24.324 INFO  Dependency analysis skipped
+19:36:24.325 INFO  SCM Publisher SCM provider for this project is: git
+19:36:24.329 INFO  SCM Publisher 279 source files to be analyzed
+19:36:25.918 INFO  SCM Publisher 279/279 source files have been analyzed (done) | time=1586ms
+19:36:25.960 INFO  CPD Executor 111 files had no CPD blocks
+19:36:25.960 INFO  CPD Executor Calculating CPD for 168 files
+19:36:26.059 INFO  CPD Executor CPD calculation finished (done) | time=99ms
+19:36:26.067 INFO  SCM revision ID '3238ceb658186fcaf546e3045b8aff7c46d87584'
+19:36:26.229 INFO  Analysis report generated in 153ms, dir size=6.0 MB
+19:36:26.520 INFO  Analysis report compressed in 290ms, zip size=1.9 MB
+19:36:26.663 INFO  Analysis report uploaded in 143ms
+19:36:26.664 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=vanetza-e2-legacy
+19:36:26.664 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+19:36:26.664 INFO  More about the report processing at http://localhost:9000/api/ce/task?id=7ceb9d69-ad2c-4059-8ddf-7ac5db2f79da
+19:36:26.669 INFO  Executing post-job 'Output generation'
+19:36:26.791 INFO  CBOM was successfully generated '/home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/results/E2-legacy/cbom.json'.
+19:36:26.792 INFO  ========== CBOM Statistics ==========
+19:36:26.792 INFO  Detected Assets                  : 3
+19:36:26.792 INFO   - Signature                     : 1
+19:36:26.792 INFO   - MessageDigest                 : 2
+19:36:26.792 INFO  =====================================
+19:36:26.793 INFO  Executing post-job 'Final report'
+19:36:26.793 WARN  Preprocessor: 170940 include directive error(s). This is only relevant if parser creates syntax errors. The preprocessor searches for include files in the with 'sonar.cxx.includeDirectories' defined directories and order.
+19:36:26.793 WARN  Source code parser: 36 syntax error(s) detected. Syntax errors could cause invalid software metric values. Root cause are typically missing includes, missing macros or compiler specific extensions.
+19:36:26.793 INFO  Turn debug info on to get more details (sonar-scanner -X -Dsonar.verbose=true ...).
+19:36:26.824 INFO  Analysis total time: 9:52.346 s
+19:36:26.825 INFO  SonarScanner Engine completed successfully
+19:36:26.886 INFO  EXECUTION SUCCESS
+19:36:26.889 INFO  Total time: 9:59.109s

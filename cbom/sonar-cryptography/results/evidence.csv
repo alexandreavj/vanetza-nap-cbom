@@ -1,0 +1,9 @@
+experiment,component,file,line,api_call
+E1-baseline,SHA-256,vanetza/security/backend_openssl.cpp,144,SHA256_Init
+E1-baseline,SHA-256,vanetza/security/sha.cpp,20,SHA256_Init
+E1-baseline,ECDSA,vanetza/security/backend_openssl.cpp,32,ECDSA_do_sign
+E2-legacy,SHA-256,vanetza/security/backend_openssl.cpp,144,SHA256_Init
+E2-legacy,SHA-256,vanetza/security/sha.cpp,20,SHA256_Init
+E2-legacy,ECDSA,vanetza/security/backend_openssl.cpp,32,ECDSA_do_sign
+E3-sanity-defines,SHA-256,vanetza/security/backend_openssl.cpp,144,SHA256_Init
+E3-sanity-defines,ECDSA,vanetza/security/backend_openssl.cpp,32,ECDSA_do_sign
