@@ -8,6 +8,7 @@
 - [Installation and run script](#installation-and-run-script)
 - [Implemented tools](#implemented-tools)
   - [sonar-cryptography](#sonar-cryptography)
+  - [crypto-finder](#crypto-finder)
 
 ## Objectives
 
@@ -55,27 +56,33 @@ Every tool follows the same rules:
 
 - The script is `run.py`, with the commands `all`, `setup` and `experiments`.
 - Everything the script installs goes into `work/`, and nothing is written into the Vanetza source tree.
-- Each experiment writes its CBOM to `results/<experiment>/cbom.json`.
-- Versions are pinned, and no passwords or tokens are stored.
+- Each experiment writes its CBOM to `results/<experiment>/cbom.json`. Some tools add more files next to it.
+- Versions are pinned or recorded, and no passwords or tokens are stored.
 
 ## Installation and run script
 
-Each tool's script takes care of the installation and of running the experiments. For the implemented tool:
+Each tool's script takes care of the installation and of running the experiments.
 
 ```bash
-cd cbom/sonar-cryptography
+cd cbom/<tool>
 chmod +x run.py
 INSTALL_DEPS=1 ./run.py              # install everything, then run all experiments
 ./run.py setup                       # install only
 ./run.py experiments                 # experiments only
 ```
 
-`INSTALL_DEPS=1` installs missing Java, Maven, git, unzip and the OpenSSL and Crypto++ headers with `apt`.
-Docker must already be installed.
+`INSTALL_DEPS=1` installs the missing system packages with `apt`:
+
+| Tool | Packages installed by `INSTALL_DEPS=1` | Must already be installed |
+|---|---|---|
+| sonar-cryptography | git, unzip, openjdk-21-jdk, maven, libssl-dev, libcrypto++-dev | Docker with the Compose plugin |
+| crypto-finder | git, make, golang-go | nothing |
+
+`ONLY=<experiment>,<experiment>` runs a subset of the experiments, and `NO_COLOR=1` gives plain output.
 
 ## Implemented tools
 
-Only one tool is implemented so far.
+Two source analysis tools are implemented so far.
 
 ### sonar-cryptography
 
@@ -115,4 +122,60 @@ scan the same files and change only the defines.
 - sonar-cryptography: <https://github.com/cbomkit/sonar-cryptography> (C/C++ support: pull request #377)
 - SonarQube Community Build, started with Docker Compose from the plugin repository: <https://hub.docker.com/_/sonarqube> ([docs](https://docs.sonarsource.com/sonarqube-community-build))
 - SonarScanner CLI 8.5.0.16571, from `binaries.sonarsource.com`
+- CycloneDX CBOM: <https://cyclonedx.org/capabilities/cbom/>
+
+### crypto-finder
+
+#### What the script does
+
+`cbom/crypto-finder/run.py`:
+
+1. Checks the prerequisites (git, make, Go 1.21 or newer) and optionally installs the missing packages.
+2. Clones the open-crypto-rules repository.
+3. Clones crypto-finder and builds it with `make build`. An older Go downloads the Go 1.26 toolchain it needs.
+4. Downloads the OpenGrep 1.22.0 binary for the machine's CPU.
+5. Copies the scanned folders into `work/input/`.
+6. For each experiment, runs `crypto-finder scan` (raw findings in `findings.json`), then `crypto-finder convert`
+   (the CycloneDX `cbom.json`).
+7. Prints the findings of each experiment (rule, file, line) and writes `results/findings.csv`,
+   `results/comparison.md` and `results/versions.txt` (tool, rules and OpenGrep versions).
+
+By default the open-crypto-rules are used offline and no account is needed. With a SCANOSS API key, the remote
+ruleset is used instead and the results go to `results-remote/`:
+
+```bash
+SCANOSS_API_KEY=<key> ./run.py       # or: ./run.py --api-key <key>
+```
+
+#### Why this tool
+
+- It is open source and made by SCANOSS, and its output is a CycloneDX CBOM.
+- It works by pattern matching (OpenGrep rules), not by building the code, so it needs no build configuration. It
+  complements sonar-cryptography, which needs a preprocessor setup.
+- Its offline rules are public, so every result can be reproduced without an API key.
+
+#### Limits to keep in mind
+
+- OpenGrep has no preprocessor. It reads every `#if` branch, including `#if 0`, so there are no defines
+  experiments.
+- The offline C rules cover OpenSSL and NSS. There are no rules for Crypto++.
+- `convert` only keeps assets with complete metadata, so the CBOM can have fewer entries than the raw findings.
+  Both are saved and compared.
+
+#### Experiments and why
+
+All experiments scan the same files as sonar-cryptography and use `--no-dedup`, which keeps every match instead of
+one per line. They change one setting each.
+
+| Experiment | Extra flag | Why |
+|---|---|---|
+| E1-baseline | none | The reference result. |
+| E2-no-default-exclusions | `--no-default-exclusions` | The tool skips some folders by default (vendor, build output, generated code). Do these exclusions hide findings in the scanned folders? |
+| E3-include-tests | `--include-tests` | Test sources are skipped by default (`tests/` folders and files such as `test_*.cpp` and `*_test.cpp`). Do they add findings? |
+
+#### Sources
+
+- crypto-finder: <https://github.com/scanoss/crypto-finder>
+- open-crypto-rules: <https://github.com/scanoss/open-crypto-rules>
+- OpenGrep 1.22.0: <https://github.com/opengrep/opengrep/releases/tag/v1.22.0>
 - CycloneDX CBOM: <https://cyclonedx.org/capabilities/cbom/>
