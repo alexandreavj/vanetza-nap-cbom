@@ -1,0 +1,9 @@
+date:           2026-11-28 20:00:25 +0000
+vanetza:        aa3105480686e227ff1b15d35316baa583aee02c
+crypto-finder:  crypto-finder version v1.0.4 |   Git commit:  ed83ee7b |   Build date:  2026-11-28T20:00:19Z |   Go version:  go1.26.8 |   OS/Arch:     linux/arm64
+  commit:       ed83ee7be1330fa1020bc18f705e194ef7a74839
+opengrep:       1.22.0
+  sha256:       8df71670e20336646687c6f4ddf9b4532f1a7fcd8a8ea7bfa4ea46747f61e088
+go:             go version go1.26.8 linux/arm64
+rules:          open-crypto-rules 5ec8e88492f12b73782fc455508820a3eb862237
+scope:          vanetza/security, tools/certify, tools/socktap

@@ -1,0 +1,217 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:9730cb8e-1447-405f-ad93-b830fdf9e880",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-28T20:00:32Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "group": "SCANOSS",
+          "name": "crypto-finder",
+          "version": "v1.0.4"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "2bd8704b-5f7c-408b-bff8-8fc7874e3d12",
+      "type": "cryptographic-asset",
+      "name": "ECDH",
+      "properties": [
+        {
+          "name": "scanoss:pqcStatus",
+          "value": "vulnerable"
+        },
+        {
+          "name": "scanoss:pqcFamily",
+          "value": "ECDH"
+        },
+        {
+          "name": "scanoss:pqcDeadline",
+          "value": "2030"
+        },
+        {
+          "name": "scanoss:pqcCNSAMigrateBy",
+          "value": "2030"
+        },
+        {
+          "name": "scanoss:pqcCNSACitation",
+          "value": "CNSA 2.0 — CNSA 1.0 asymmetric algorithms are deprecated for new National Security Systems equipment by 2030"
+        },
+        {
+          "name": "scanoss:pqcNISTDeprecatedAfter",
+          "value": "2030"
+        },
+        {
+          "name": "scanoss:pqcNISTDisallowedAfter",
+          "value": "2035"
+        },
+        {
+          "name": "scanoss:pqcNISTCitation",
+          "value": "NIST IR 8547 (October 2026), Table 4 — quantum-vulnerable key-establishment schemes are deprecated after 2030 and disallowed after 2035"
+        },
+        {
+          "name": "scanoss:pqcDatasetVersion",
+          "value": "1.4.0"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 1,
+                "value": "scanoss:ruleid,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level"
+              }
+            ]
+          },
+          {
+            "field": "name",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 1,
+                "value": "scanoss:ruleid,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "vanetza/security/backend_openssl.cpp",
+            "line": 160,
+            "additionalContext": "scanoss:match,openssl::check(EC_POINT_mul(group, pub, prv, nullptr, nullptr, ctx));"
+          },
+          {
+            "location": "vanetza/security/openssl_wrapper.cpp",
+            "line": 115,
+            "additionalContext": "scanoss:match,Key::Key(int nid) : eckey(EC_KEY_new_by_curve_name(nid))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "bom-ref": "df644d1a-8b0d-46c4-969b-e8042922a159",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "scanoss:pqcStatus",
+          "value": "vulnerable"
+        },
+        {
+          "name": "scanoss:pqcFamily",
+          "value": "ECDSA"
+        },
+        {
+          "name": "scanoss:pqcDeadline",
+          "value": "2030"
+        },
+        {
+          "name": "scanoss:pqcCNSAMigrateBy",
+          "value": "2030"
+        },
+        {
+          "name": "scanoss:pqcCNSACitation",
+          "value": "CNSA 2.0 — CNSA 1.0 asymmetric algorithms are deprecated for new National Security Systems equipment by 2030"
+        },
+        {
+          "name": "scanoss:pqcNISTDeprecatedAfter",
+          "value": "2030"
+        },
+        {
+          "name": "scanoss:pqcNISTDisallowedAfter",
+          "value": "2035"
+        },
+        {
+          "name": "scanoss:pqcNISTCitation",
+          "value": "NIST IR 8547 (October 2026), Table 2 — quantum-vulnerable digital signature algorithms are deprecated after 2030 and disallowed after 2035"
+        },
+        {
+          "name": "scanoss:pqcDatasetVersion",
+          "value": "1.4.0"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "name",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 1,
+                "value": "scanoss:ruleid,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level"
+              }
+            ]
+          },
+          {
+            "field": "name",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 1,
+                "value": "scanoss:ruleid,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level"
+              }
+            ]
+          },
+          {
+            "field": "name",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "source-code-analysis",
+                "confidence": 1,
+                "value": "scanoss:ruleid,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "location": "vanetza/security/backend_openssl.cpp",
+            "line": 39,
+            "additionalContext": "scanoss:match,ECDSA_SIG_get0(signature, \u0026sig_r, \u0026sig_s);"
+          },
+          {
+            "location": "vanetza/security/openssl_wrapper.cpp",
+            "line": 90,
+            "additionalContext": "scanoss:match,Signature::Signature(const EcdsaSignature\u0026 ecdsa) : signature(ECDSA_SIG_new())"
+          },
+          {
+            "location": "vanetza/security/openssl_wrapper.cpp",
+            "line": 101,
+            "additionalContext": "scanoss:match,ECDSA_SIG_set0(signature, bn_r.move(), bn_s.move());"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "x86_64"
+        }
+      }
+    }
+  ]
+}
