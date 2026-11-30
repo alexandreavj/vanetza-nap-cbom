@@ -1,6 +1,0 @@
-projectKey=vanetza-e1-baseline
-serverUrl=http://localhost:9000
-serverVersion=26.1.0.118079
-dashboardUrl=http://localhost:9000/dashboard?id=vanetza-e1-baseline
-ceTaskId=06315025-064c-46ef-b095-129feb11dd79
-ceTaskUrl=http://localhost:9000/api/ce/task?id=06315025-064c-46ef-b095-129feb11dd79
