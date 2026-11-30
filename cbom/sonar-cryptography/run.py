@@ -46,7 +46,7 @@ SCANNER_DIR = WORK_DIR / f"sonar-scanner-cli-{SCANNER_VERSION}"
 QUALITY_PROFILE = "Cryptography"
 RULE_KEY = "sonar-cpp-crypto:Inventory"
 
-SCAN_SOURCES = "vanetza/security,tools/certify,tools/socktap"
+SCAN_SOURCES = "vanetza/security,tools/certify"
 SCAN_EXCLUSIONS = "vanetza/asn1/**"  # not under the sources above; a safeguard if you widen them
 FILE_SUFFIXES = ".c,.cc,.cpp,.cxx,.c++,.h,.hh,.hpp,.hxx,.h++"
 

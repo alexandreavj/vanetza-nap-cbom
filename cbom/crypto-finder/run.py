@@ -60,7 +60,7 @@ OPENGREP_BIN = BIN_DIR / "opengrep"
 MIN_GO = (1, 21)  # older Go cannot download the newer toolchain that crypto-finder needs
 
 # Same scope as the sonar-cryptography runs.
-SCAN_SOURCES = ["vanetza/security", "tools/certify", "tools/socktap"]
+SCAN_SOURCES = ["vanetza/security", "tools/certify"]
 SCAN_TIMEOUT = "30m"
 COMMON_FLAGS = ["--no-dedup"]  # in every experiment: keep every match instead of one per line
 
