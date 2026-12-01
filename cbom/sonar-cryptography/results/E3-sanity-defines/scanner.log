@@ -1,0 +1,113 @@
+22:37:23.477 INFO  Scanner configuration file: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/work/sonar-scanner-cli-8.5.0.16571/conf/sonar-scanner.properties
+22:37:23.479 INFO  Project root configuration file: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/results/E3-sanity-defines/sonar.properties
+22:37:23.491 INFO  SonarScanner CLI 8.5.0.16571
+22:37:23.495 INFO  Linux 7.0.0-44-generic aarch64
+22:37:25.939 INFO  Communicating with SonarQube Community Build 26.1.0.118079
+22:37:25.941 INFO  JRE provisioning: os[linux], arch[aarch64]
+22:37:26.316 INFO  Starting SonarScanner Engine...
+22:37:26.319 INFO  Java 21.0.9 Eclipse Adoptium (64-bit)
+22:37:29.073 INFO  Load global settings
+22:37:29.124 INFO  Load global settings (done) | time=50ms
+22:37:29.126 INFO  Server id: 243B8A4D-AaIjldr1f7xAhPF0w9Fw
+22:37:29.133 INFO  Loading required plugins
+22:37:29.133 INFO  Load plugins index
+22:37:29.152 INFO  Load plugins index (done) | time=18ms
+22:37:29.152 INFO  Load/download plugins
+22:37:29.172 INFO  Load/download plugins (done) | time=22ms
+22:37:29.325 INFO  Process project properties
+22:37:29.334 INFO  Process project properties (done) | time=8ms
+22:37:29.344 INFO  Project key: vanetza-e3-sanity-defines
+22:37:29.346 INFO  Base dir: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom
+22:37:29.346 INFO  Working dir: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/results/E3-sanity-defines/.scannerwork
+22:37:29.352 INFO  Load project settings for component key: 'vanetza-e3-sanity-defines'
+22:37:29.388 INFO  Load project settings for component key: 'vanetza-e3-sanity-defines' (done) | time=37ms
+22:37:29.401 INFO  Load quality profiles
+22:37:29.433 INFO  Load quality profiles (done) | time=32ms
+22:37:29.459 INFO  Load active rules
+22:37:29.693 INFO  Load active rules (done) | time=233ms
+22:37:29.698 INFO  Load analysis cache
+22:37:29.711 INFO  Load analysis cache | time=14ms
+22:37:29.756 INFO  Preprocessing files...
+22:37:29.932 INFO  1 language detected in 168 preprocessed files (done) | time=175ms
+22:37:29.934 INFO  0 files ignored because of inclusion/exclusion patterns
+22:37:29.934 INFO  0 files ignored because of scm ignore settings
+22:37:29.935 INFO  Loading plugins for detected languages
+22:37:29.935 INFO  Load/download plugins
+22:37:29.941 INFO  Load/download plugins (done) | time=6ms
+22:37:29.946 INFO  Sonar Cryptography initialized in context (SONARQUBE)
+22:37:29.996 INFO  Load project repositories
+22:37:30.064 INFO  Load project repositories (done) | time=67ms
+22:37:30.075 INFO  Indexing files...
+22:37:30.076 INFO  Project configuration:
+22:37:30.077 INFO    Excluded sources: vanetza/asn1/**
+22:37:30.087 INFO  168 files indexed (done) | time=10ms
+22:37:30.087 INFO  Quality profile for cxx: Cryptography
+22:37:30.087 INFO  ------------- Run sensors on module vanetza E3-sanity-defines
+22:37:30.089 INFO  Sonar Cryptography initialized in context (SONARQUBE)
+22:37:30.104 INFO  Load metrics repository
+22:37:30.122 INFO  Load metrics repository (done) | time=14ms
+22:37:30.277 INFO  Sensor IaC hadolint report Sensor [iac]
+22:37:30.278 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+22:37:30.278 INFO  Sensor Java Config Sensor [iac]
+22:37:30.281 INFO  There are no files to be analyzed for the Java language
+22:37:30.282 INFO  Sensor Java Config Sensor [iac] (done) | time=3ms
+22:37:30.282 INFO  Sensor IaC Docker Sensor [iac]
+22:37:30.283 INFO  There are no files to be analyzed for the Docker language
+22:37:30.283 INFO  Sensor IaC Docker Sensor [iac] (done) | time=1ms
+22:37:30.283 INFO  Sensor TextAndSecretsSensor [text]
+22:37:30.287 INFO  Available processors: 4
+22:37:30.288 INFO  Using 4 threads for analysis.
+22:37:30.419 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test", "tests", "mock" or "mocks"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+22:37:30.432 INFO  Start fetching files for the text and secrets analysis
+22:37:30.437 INFO  Using Git CLI to retrieve untracked files
+22:37:30.450 INFO  Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+22:37:30.451 INFO  Starting the text and secrets analysis
+22:37:30.452 INFO  162 source files to be analyzed for the text and secrets analysis
+22:37:30.546 INFO  162/162 source files have been analyzed for the text and secrets analysis
+22:37:30.549 INFO  Sensor TextAndSecretsSensor [text] (done) | time=266ms
+22:37:30.552 INFO  ------------- Run sensors on project
+22:37:30.765 INFO  Sensor CXX [crypto]
+22:37:38.696 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:37:45.924 INFO  Detected (Signature) ECDSA
+22:37:45.927 INFO  Detected (MessageDigest) SHA-256
+22:37:56.695 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:38:40.054 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:39:12.777 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:39:15.552 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:39:19.899 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:39:22.117 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:39:30.536 ERROR preprocessor: undefined function-like macro 'BOOST_MOVE_HAS_FEATURE' assuming 0
+22:39:33.368 INFO  Sensor CXX [crypto] (done) | time=122604ms
+22:39:33.369 INFO  Sensor Zero Coverage Sensor
+22:39:33.384 INFO  Sensor Zero Coverage Sensor (done) | time=16ms
+22:39:33.384 INFO  ------------- Gather SCA dependencies on project
+22:39:33.388 INFO  Dependency analysis skipped
+22:39:33.411 INFO  CPD Executor 72 files had no CPD blocks
+22:39:33.411 INFO  CPD Executor Calculating CPD for 90 files
+22:39:33.446 INFO  CPD Executor CPD calculation finished (done) | time=35ms
+22:39:33.454 INFO  SCM revision ID '63f81a91fdf4bf859e69691e406ecb06fa6c2ed6'
+22:39:33.528 INFO  Analysis report generated in 72ms, dir size=1.0 MB
+22:39:33.657 INFO  Analysis report compressed in 128ms, zip size=442.5 kB
+22:39:33.745 INFO  Analysis report uploaded in 88ms
+22:39:33.746 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=vanetza-e3-sanity-defines
+22:39:33.746 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+22:39:33.746 INFO  More about the report processing at http://localhost:9000/api/ce/task?id=8ba7a68c-fbd8-45f9-b7a1-4deba9e89ecc
+22:39:33.749 INFO  Executing post-job 'Output generation'
+22:39:33.841 INFO  CBOM was successfully generated '/home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/sonar-cryptography/results/E3-sanity-defines/cbom.json'.
+22:39:33.842 INFO  ========== CBOM Statistics ==========
+22:39:33.843 INFO  Detected Assets                  : 2
+22:39:33.843 INFO   - MessageDigest                 : 1
+22:39:33.843 INFO   - Signature                     : 1
+22:39:33.844 INFO  =====================================
+22:39:33.844 INFO  Executing post-job 'Final report'
+22:39:33.845 WARN  Preprocessor: 33841 include directive error(s). This is only relevant if parser creates syntax errors. The preprocessor searches for include files in the with 'sonar.cxx.includeDirectories' defined directories and order.
+22:39:33.845 INFO  Turn debug info on to get more details (sonar-scanner -X -Dsonar.verbose=true ...).
+22:39:33.866 INFO  Analysis total time: 2:04.670 s
+22:39:33.868 INFO  SonarScanner Engine completed successfully
+22:39:33.900 INFO  EXECUTION SUCCESS
+22:39:33.902 INFO  Total time: 2:10.427s

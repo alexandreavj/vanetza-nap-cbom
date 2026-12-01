@@ -1,0 +1,6 @@
+projectKey=vanetza-e2-legacy
+serverUrl=http://localhost:9000
+serverVersion=26.1.0.118079
+dashboardUrl=http://localhost:9000/dashboard?id=vanetza-e2-legacy
+ceTaskId=7b5511e0-c09a-4bf8-b241-96c76d8c0b04
+ceTaskUrl=http://localhost:9000/api/ce/task?id=7b5511e0-c09a-4bf8-b241-96c76d8c0b04

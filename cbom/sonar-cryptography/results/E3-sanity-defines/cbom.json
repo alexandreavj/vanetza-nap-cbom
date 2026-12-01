@@ -1,0 +1,70 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:e767a1a1-0789-489d-8e5a-26e2efb1c856",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-11-30T22:39:33Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "IBM"
+          },
+          "name" : "Sonar Cryptography Plugin",
+          "version" : "2.0.0-SNAPSHOT"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "c0bda003-bb00-4eec-8722-98f3bb24b309",
+      "name" : "SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/vanetza/security/backend_openssl.cpp",
+            "line" : 144,
+            "offset" : 4,
+            "additionalContext" : "SHA256_Init"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e1baa6d3-2621-4cd9-9e4a-9c60d19a714a",
+      "name" : "ECDSA",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/vanetza/security/backend_openssl.cpp",
+            "line" : 32,
+            "offset" : 35,
+            "additionalContext" : "ECDSA_do_sign"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature"
+        }
+      }
+    }
+  ],
+  "dependencies" : [ ]
+}

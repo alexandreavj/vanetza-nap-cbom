@@ -1,0 +1,6 @@
+projectKey=vanetza-e3-sanity-defines
+serverUrl=http://localhost:9000
+serverVersion=26.1.0.118079
+dashboardUrl=http://localhost:9000/dashboard?id=vanetza-e3-sanity-defines
+ceTaskId=8ba7a68c-fbd8-45f9-b7a1-4deba9e89ecc
+ceTaskUrl=http://localhost:9000/api/ce/task?id=8ba7a68c-fbd8-45f9-b7a1-4deba9e89ecc

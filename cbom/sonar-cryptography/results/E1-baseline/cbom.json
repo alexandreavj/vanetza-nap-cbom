@@ -1,0 +1,76 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:f49dacbc-76fd-4ae2-90d8-140b09991530",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-11-30T22:35:10Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "IBM"
+          },
+          "name" : "Sonar Cryptography Plugin",
+          "version" : "2.0.0-SNAPSHOT"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f20b1854-c8b2-4319-93e0-d191675586d7",
+      "name" : "SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/vanetza/security/backend_openssl.cpp",
+            "line" : 144,
+            "offset" : 4,
+            "additionalContext" : "SHA256_Init"
+          },
+          {
+            "location" : "/home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/vanetza/security/sha.cpp",
+            "line" : 20,
+            "offset" : 4,
+            "additionalContext" : "SHA256_Init"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "31148f23-bb4b-49d0-9f7b-0d0f9708cb35",
+      "name" : "ECDSA",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/vanetza/security/backend_openssl.cpp",
+            "line" : 32,
+            "offset" : 35,
+            "additionalContext" : "ECDSA_do_sign"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature"
+        }
+      }
+    }
+  ],
+  "dependencies" : [ ]
+}
