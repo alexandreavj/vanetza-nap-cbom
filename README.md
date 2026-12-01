@@ -11,6 +11,7 @@
   - [sonar-cryptography](#sonar-cryptography)
   - [crypto-finder](#crypto-finder)
   - [DynamicCBOM](#dynamiccbom)
+  - [LLM (web chat)](#llm-web-chat)
 
 ## Objectives
 
@@ -69,9 +70,11 @@ cbom/
 
 Every tool follows the same rules:
 
-- The script is `run.py`, with the commands `all`, `setup` and `experiments` (DynamicCBOM adds `coverage`).
+- The script is `run.py`, with the commands `all`, `setup` and `experiments` (DynamicCBOM adds `coverage`). The LLM
+  script has `all`, `prepare` and `check`, because it makes repeated runs, not experiments.
 - Everything the script installs goes into `work/`, and nothing is written into the Vanetza source tree.
-- Each experiment writes its CBOM to `results/<experiment>/cbom.json`. Some tools add more files next to it.
+- Each experiment writes its CBOM to `results/<experiment>/cbom.json`. Some tools add more files next to it. The LLM
+  script writes one folder per run, `results/<label>/run-N/`, from the answers you save in `inbox/<label>/N.txt`.
 - Versions are pinned or recorded, and no passwords or tokens are stored.
 
 ## Installation and run script
@@ -93,8 +96,10 @@ INSTALL_DEPS=1 ./run.py              # install everything, then run all experime
 | sonar-cryptography | git, unzip, openjdk-21-jdk, maven, libssl-dev, libcrypto++-dev | Docker with the Compose plugin |
 | crypto-finder | git, make, golang-go | nothing |
 | DynamicCBOM | git, make, cmake, build-essential, bpftrace, python3-venv, libssl-dev, libcrypto++-dev, libboost-dev, libboost-date-time-dev, libboost-program-options-dev, libgeographiclib-dev | Python 3.12 or newer, OpenSSL 3, `sudo` rights |
+| LLM (web chat) | Python 3 only; no packages and no network | An account in a chat LLM of your choice |
 
-`ONLY=<experiment>,<experiment>` runs a subset of the experiments, and `NO_COLOR=1` gives plain output.
+`ONLY=<experiment>,<experiment>` runs a subset of the experiments, and `NO_COLOR=1` gives plain output. The LLM script
+does not use `INSTALL_DEPS` or `ONLY`; it has its own settings (see its section).
 
 ## Implemented tools
 
@@ -289,4 +294,116 @@ programs without tracing, and reports the result with `gcovr`.
 - DynamicCBOM: <https://github.com/SEG-UNIBE/DynamicCBOM>
 - bpftrace: <https://github.com/bpftrace/bpftrace>
 - gcovr: <https://gcovr.com>
+- CycloneDX CBOM: <https://cyclonedx.org/capabilities/cbom/>
+
+### LLM (web chat)
+
+#### What the script does
+
+The model is a chat assistant used by hand in its web or mobile app. There is no API call. `cbom/llm/run.py` only
+prepares the message and checks the answers, and it uses nothing but the Python standard library.
+
+1. `./run.py prepare` builds the message to paste: the frozen prompt (`prompt.md`) followed by the whole scoped source,
+   in `work/paste/message.txt`. The source is every `.cpp`, `.hpp`, `.h` and `.c` file in `vanetza/security` and
+   `tools/certify`, without the tests, each starting with a heading line `=== <path> ===`. This is 104 files, about
+   10.4k lines, 311 KB and roughly 88k tokens.
+2. You paste the message into a new chat, and save the answer by hand.
+3. `./run.py check` reads the saved answers, checks every place the model cites against the real source (see below),
+   and writes a report and a summary.
+
+```bash
+cd cbom/llm
+./run.py prepare                 # writes work/paste/message.txt
+# for each run: new chat, paste message.txt, save the answer as inbox/<label>/N.txt
+./run.py check                   # checks the answers and writes results/<label>/
+```
+
+`<label>` names the app and the model, for example `gemini-app-3.8-flash`, and `N` is the run number (1, 2, 3 ...).
+Five runs per model are suggested. `./run.py` with no command does both steps.
+
+#### How to run the chat
+
+- Open a **new chat for every run**, so the runs do not remember each other. Turn off web search, code execution and
+  memory if the app lets you.
+- Paste the **whole** `message.txt` in one message. Do not attach it as a file: many apps retrieve only snippets of
+  an attached file instead of reading all of it, and then the model does not see the whole source. If the app refuses the
+  size of the paste, write that in `notes.txt`; it is a result of the experiment.
+- Copy the answer and save it **unedited** as `inbox/<label>/N.txt`. Copying the whole answer with the app's copy button is
+  fine, including the text around the JSON and a code fence. If you had to press "continue", paste the parts one
+  after the other in the same file and say so in the notes.
+- Optionally write `inbox/<label>/notes.txt`: the app, the model name shown, the date, which tools were on, anything
+  unusual. It is copied to the results and shown in the summary.
+
+#### What is recorded and what is not
+
+The script cannot see the app. The system prompt of the app, the temperature, the exact model version and the tools
+used are not known, and the answer cannot be checked to come from the message that was prepared. The script records the
+hash of the message that should have been pasted, the hash of each answer, the date of the file, and the notes. The
+model name in the results is the label chosen by the person who ran the chat. A finding from this arm says how a
+chat assistant behaves for a developer who pastes this prompt, not how the underlying model behaves through an API.
+
+#### Why this tool
+
+- The benchmark includes LLM-assisted generation, and pasting the code into a chat assistant is what a developer
+  without a specialised tool would do.
+- It needs no API key or paid plan.
+- The prompt is written from the task and not tuned on Vanetza's reference CBOM, and it is frozen before any run is
+  scored. A change to the prompt is a new version, reported separately.
+
+#### Repeated runs
+
+A language model gives a different answer on each try, so one run says little. The same message is used in five new
+chats, and each answer is scored on its own. The summary shows, for every asset and every cited location, in how many
+runs it appeared. The number of locations found in at least k runs is given for every k, so the union (k = 1) and
+the intersection (k = all runs) are the two ends of one curve and neither is used alone. It also gives the mean
+overlap (Jaccard) between pairs of runs.
+
+#### Files per run
+
+In `results/<label>/run-N/`:
+
+| File | Content |
+|---|---|
+| `response.txt` | The answer, byte for byte as saved in the inbox. This is the CBOM that is studied. |
+| `cbom.json` | A CycloneDX envelope around the components exactly as the model returned them. Nothing is added, removed or corrected. If the answer is not valid JSON the list is empty, and the envelope says so. |
+| `report.md` | Every cited place checked against the source, with the real file line. Does not change the CBOM. |
+| `partial.json` | Only when the answer was cut off and is not valid JSON: the complete components found before the cut. Kept apart from the CBOM and not counted in the summary. |
+| `verification.json` | The same checks in machine-readable form. |
+| `meta.json` | Label, dates, answer size and hash, message, prompt and input hashes, how the JSON was read. |
+
+`results/<label>/` also holds `summary.md`, `versions.txt` and a copy of `notes.txt`.
+
+A chat answer usually has text around the JSON and a code fence. The script takes the JSON out for the checks and marks
+the run `repaired`; `response.txt` keeps the whole answer. If no JSON object with a `components` list can be found,
+the run is marked `failed`.
+
+#### Checking the cited lines
+
+The model counts lines from the first non-empty line of each file, because the input has no line numbers. For every
+cited place the script maps that number to the real line of the file and looks for the quoted code there:
+
+- **exact**: the code is on the cited line.
+- **shifted**: it is within three lines of it.
+- **unverified**: it is not found, or the file is not in the scope.
+
+This shows how reliable the model's line numbers are, which matters because the other tools report exact locations.
+The check only shows that the quoted code is on that line. Whether the asset is a real use of an algorithm is decided
+in the manual validation of the ground truth.
+
+#### Re-running
+
+Finished runs are kept: running `check` again only imports new answer files. If a saved answer or the prompt or the
+source has changed since a run was checked, the script stops. `FORCE=1 ./run.py check` imports everything again.
+
+#### Limits to keep in mind
+
+- The result depends on the app and its hidden settings, which can change from one day to the next.
+- Chat apps limit the size of a message and of an answer. An answer that stops in the middle is a failed run, and its
+  complete components are in `partial.json`.
+- Free chat plans may use conversations to improve the product. Vanetza is open source, so this is acceptable here.
+- The input is the scoped source only, with the tests left out, so the model cannot cite code that is out of scope.
+  The cited lines depend on the model counting lines correctly.
+
+#### Sources
+
 - CycloneDX CBOM: <https://cyclonedx.org/capabilities/cbom/>
