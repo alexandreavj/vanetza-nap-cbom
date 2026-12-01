@@ -1,0 +1,5 @@
+label (app and model, as named by the user): claude-sonnet-5.5-high
+prompt sha256: df09cfecf215401bbdb1947c0b1bf900deb6b8ac1e1662f7265cf0e409c52663
+input sha256: 5dfc62131df5f17d0de1b79a8dacaecb3c7943a597472bdb059ac02def070699
+message sha256 (what should have been pasted): 6159eb2e62386471d288650347653b119683d3b9d24f0aaeb0ed3f77b234d3a4
+runs: 5

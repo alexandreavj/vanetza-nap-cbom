@@ -1,0 +1,15 @@
+{
+ "run": 5,
+ "provider": "web chat",
+ "model": "claude-sonnet-5.5-high",
+ "source_file": "5.txt",
+ "date": "2026-12-01T16:43:50+00:00",
+ "answer_file_modified": "2026-12-01T16:42:36+00:00",
+ "characters": 2137,
+ "answer_sha256": "0f9e078a8aba2e95766bc6462b4f746613ba02c65f249ccbf6c066fae5c5c028",
+ "message_sha256": "6159eb2e62386471d288650347653b119683d3b9d24f0aaeb0ed3f77b234d3a4",
+ "prompt_sha256": "df09cfecf215401bbdb1947c0b1bf900deb6b8ac1e1662f7265cf0e409c52663",
+ "input_sha256": "5dfc62131df5f17d0de1b79a8dacaecb3c7943a597472bdb059ac02def070699",
+ "parse": "ok",
+ "parse_note": ""
+}

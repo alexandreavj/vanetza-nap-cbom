@@ -1,0 +1,23 @@
+{"components":[
+{"type":"cryptographic-asset","name":"ECDSA","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"signature","curve":"NIST P-256","cryptoFunctions":["sign","verify","keygen"]}},"evidence":{"occurrences":[
+{"location":"vanetza/security/backend_cryptopp.cpp","line":32,"additionalContext":"auto signature_length = signer.SignMessage(m_prng, data.data(), data.size(), signature.data());"},
+{"location":"vanetza/security/backend_cryptopp.cpp","line":59,"additionalContext":"return verifier.VerifyMessage(msg.data(), msg.size(), sig.data(), sig.size());"},
+{"location":"vanetza/security/backend_cryptopp.cpp","line":138,"additionalContext":"private_key.Initialize(m_prng, oid);"},
+{"location":"vanetza/security/backend_openssl.cpp","line":32,"additionalContext":"openssl::Signature signature { ECDSA_do_sign(digest.data(), digest.size(), priv_key) };"},
+{"location":"vanetza/security/backend_openssl.cpp","line":71,"additionalContext":"return (ECDSA_do_verify(digest.data(), digest.size(), signature, pub) == 1);"},
+{"location":"tools/certify/commands/generate-key.cpp","line":53,"additionalContext":"private_key.Initialize(rng, oid);"}
+]}},
+{"type":"cryptographic-asset","name":"SHA-256","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash","cryptoFunctions":["digest"]}},"evidence":{"occurrences":[
+{"location":"vanetza/security/backend_openssl.cpp","line":144,"additionalContext":"SHA256_Init(&ctx);"},
+{"location":"vanetza/security/backend_openssl.cpp","line":145,"additionalContext":"SHA256_Update(&ctx, data.data(), data.size());"},
+{"location":"vanetza/security/backend_openssl.cpp","line":146,"additionalContext":"SHA256_Final(digest.data(), &ctx);"},
+{"location":"vanetza/security/sha.cpp","line":20,"additionalContext":"SHA256_Init(&ctx);"},
+{"location":"vanetza/security/sha.cpp","line":21,"additionalContext":"SHA256_Update(&ctx, data, len);"},
+{"location":"vanetza/security/sha.cpp","line":22,"additionalContext":"SHA256_Final(digest.data(), &ctx);"},
+{"location":"vanetza/security/sha.cpp","line":26,"additionalContext":"hash.CalculateDigest(digest.data(), data, len);"}
+]}},
+{"type":"cryptographic-asset","name":"AutoSeededRandomPool","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"drbg","cryptoFunctions":["generate"]}},"evidence":{"occurrences":[
+{"location":"tools/certify/commands/generate-key.cpp","line":50,"additionalContext":"AutoSeededRandomPool rng;"},
+{"location":"vanetza/security/persistence.cpp","line":16,"additionalContext":"CryptoPP::AutoSeededRandomPool rng;"}
+]}}
+]}

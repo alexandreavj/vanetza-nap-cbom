@@ -1,0 +1,134 @@
+[
+ {
+  "index": 0,
+  "name": "ECDSA",
+  "key": "ecdsa|signature",
+  "primitive": "signature",
+  "occurrences": [
+   {
+    "location": "tools/certify/commands/generate-key.cpp",
+    "model_line": 53,
+    "context": "private_key.Initialize(rng, oid);",
+    "verdict": "exact",
+    "line": 53,
+    "reason": "",
+    "source": "private_key.Initialize(rng, oid);"
+   },
+   {
+    "location": "vanetza/security/backend_cryptopp.cpp",
+    "model_line": 32,
+    "context": "auto signature_length = signer.SignMessage(m_prng, data.data(), data.size(), signature.data());",
+    "verdict": "exact",
+    "line": 32,
+    "reason": "",
+    "source": "auto signature_length = signer.SignMessage(m_prng, data.data(), data.size(), signature.data());"
+   },
+   {
+    "location": "vanetza/security/backend_cryptopp.cpp",
+    "model_line": 59,
+    "context": "return verifier.VerifyMessage(msg.data(), msg.size(), sig.data(), sig.size());",
+    "verdict": "exact",
+    "line": 59,
+    "reason": "",
+    "source": "return verifier.VerifyMessage(msg.data(), msg.size(), sig.data(), sig.size());"
+   },
+   {
+    "location": "vanetza/security/backend_cryptopp.cpp",
+    "model_line": 138,
+    "context": "private_key.Initialize(m_prng, oid);",
+    "verdict": "exact",
+    "line": 138,
+    "reason": "",
+    "source": "private_key.Initialize(m_prng, oid);"
+   },
+   {
+    "location": "vanetza/security/backend_openssl.cpp",
+    "model_line": 32,
+    "context": "openssl::Signature signature { ECDSA_do_sign(digest.data(), digest.size(), priv_key) };",
+    "verdict": "exact",
+    "line": 32,
+    "reason": "",
+    "source": "openssl::Signature signature { ECDSA_do_sign(digest.data(), digest.size(), priv_key) };"
+   },
+   {
+    "location": "vanetza/security/backend_openssl.cpp",
+    "model_line": 71,
+    "context": "return (ECDSA_do_verify(digest.data(), digest.size(), signature, pub) == 1);",
+    "verdict": "exact",
+    "line": 71,
+    "reason": "",
+    "source": "return (ECDSA_do_verify(digest.data(), digest.size(), signature, pub) == 1);"
+   }
+  ]
+ },
+ {
+  "index": 1,
+  "name": "SHA-256",
+  "key": "sha256|hash",
+  "primitive": "hash",
+  "occurrences": [
+   {
+    "location": "vanetza/security/backend_openssl.cpp",
+    "model_line": 144,
+    "context": "SHA256_Init(&ctx);",
+    "verdict": "exact",
+    "line": 144,
+    "reason": "",
+    "source": "SHA256_Init(&ctx);"
+   },
+   {
+    "location": "vanetza/security/sha.cpp",
+    "model_line": 20,
+    "context": "SHA256_Init(&ctx);",
+    "verdict": "exact",
+    "line": 20,
+    "reason": "",
+    "source": "SHA256_Init(&ctx);"
+   },
+   {
+    "location": "vanetza/security/sha.cpp",
+    "model_line": 26,
+    "context": "hash.CalculateDigest(digest.data(), data, len);",
+    "verdict": "exact",
+    "line": 26,
+    "reason": "",
+    "source": "hash.CalculateDigest(digest.data(), data, len);"
+   }
+  ]
+ },
+ {
+  "index": 2,
+  "name": "AutoSeededRandomPool",
+  "key": "autoseededrandompool|drbg",
+  "primitive": "drbg",
+  "occurrences": [
+   {
+    "location": "tools/certify/commands/generate-key.cpp",
+    "model_line": 50,
+    "context": "AutoSeededRandomPool rng;",
+    "verdict": "exact",
+    "line": 50,
+    "reason": "",
+    "source": "AutoSeededRandomPool rng;"
+   },
+   {
+    "location": "vanetza/security/backend_cryptopp.hpp",
+    "model_line": 62,
+    "context": "CryptoPP::AutoSeededRandomPool m_prng;",
+    "verdict": "exact",
+    "line": 62,
+    "reason": "",
+    "source": "CryptoPP::AutoSeededRandomPool m_prng;"
+   },
+   {
+    "location": "vanetza/security/persistence.cpp",
+    "model_line": 16,
+    "context": "CryptoPP::AutoSeededRandomPool rng;",
+    "verdict": "exact",
+    "line": 16,
+    "reason": "",
+    "source": "CryptoPP::AutoSeededRandomPool rng;"
+   }
+  ]
+ }
+]
