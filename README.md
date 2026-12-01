@@ -33,7 +33,7 @@ and roadside units. This repository contains the Vanetza-NAP version of it.
 It was chosen because:
 
 - Its security code signs and verifies messages with ECDSA (NIST P-256) and SHA-256, a small cryptographic surface
-  that can be inventoried by hand and used as a reference.
+  that can be inventoried by hand.
 - It has two interchangeable cryptographic backends, OpenSSL and Crypto++, selected at build time. A tool that only
   knows one library will miss the other.
 - Part of the code depends on build configuration (preprocessor `#if` branches), which a tool may or may not take
@@ -347,8 +347,8 @@ chat assistant behaves for a developer who pastes this prompt, not how the under
 - The benchmark includes LLM-assisted generation, and pasting the code into a chat assistant is what a developer
   without a specialised tool would do.
 - It needs no API key or paid plan.
-- The prompt is written from the task and not tuned on Vanetza's reference CBOM, and it is frozen before any run is
-  scored. A change to the prompt is a new version, reported separately.
+- The prompt is written from the task alone, and it is frozen before any run is scored. A change to the prompt is a
+  new version, reported separately.
 
 #### Repeated runs
 
