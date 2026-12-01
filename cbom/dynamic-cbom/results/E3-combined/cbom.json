@@ -1,0 +1,67 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:94960a4c-b5bd-4d99-9d3a-8686cffd306a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-30T22:29:06Z",
+    "tools": {
+      "components": [],
+      "services": []
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "eb5012b7-be53-4bd0-ad71-119ac1280c53",
+      "name": "CTR-DRBG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "stream-cipher",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "d197c956-237f-41ff-bd42-313342235c04",
+      "name": "CTR-DRBG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "rng",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "4f973edf-99a0-4033-992a-cb69433f4892",
+      "name": "SEED-SRC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "rng",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "d1e73550-d062-4fe4-a08a-76a906a1fbd7",
+      "name": "SHA512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    }
+  ]
+}

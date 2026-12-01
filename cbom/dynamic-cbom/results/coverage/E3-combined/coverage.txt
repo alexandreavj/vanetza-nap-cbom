@@ -1,0 +1,89 @@
+------------------------------------------------------------------------------
+                           GCC Code Coverage Report
+Directory: work/vanetza-src
+------------------------------------------------------------------------------
+File                                         Lines     Exec  Cover   Missing
+------------------------------------------------------------------------------
+tools/certify/command.hpp                        2        1    50%   12
+tools/certify/commands/extract-public-key.cpp
+                                                47       38    80%   29,31,38,40,42-43,45-46,62
+tools/certify/commands/generate-aa.cpp          81       61    75%   41,43,48-49,51-52,67-71,74-78,80,82,93-94
+tools/certify/commands/generate-key.cpp         34       27    79%   30,32,37-38,40-41,56
+tools/certify/commands/generate-root.cpp
+                                                64       56    87%   38,40,45-46,48-49,69-70
+tools/certify/commands/generate-ticket.cpp
+                                                90       70    77%   44,46,51-52,54-55,70-74,77-80,83-84,94,98,117
+tools/certify/commands/show-certificate.cpp
+                                               152       83    54%   32,34,39-40,42-43,57,60-67,71-73,90,96,117,119-121,123-124,126-130,132,134,137,146-147,152-153,155,159,163,167,192,194-195,203-204,206-209,214,216,226,228,230,232-242,245-246
+tools/certify/main.cpp                           9        5    55%   10,15-17
+tools/certify/options.cpp                       46       39    84%   40-41,43,50-51,66,75
+tools/certify/utils.cpp                         20        0     0%   6,8-12,14-15,17-18,20-23,25,28-30,33,35
+vanetza/security/backend.cpp                    18       17    94%   16
+vanetza/security/backend.hpp                     2        1    50%   50
+vanetza/security/backend_cryptopp.cpp           92       88    95%   67,69,113,149
+vanetza/security/backend_null.cpp               16        0     0%   11,13-14,17,20,23,25,28,30-35,37-38
+vanetza/security/backend_openssl.cpp            87       82    94%   58,78,80,118,134
+vanetza/security/basic_elements.cpp              7        7   100%
+vanetza/security/cam_ssp.cpp                    94       51    54%   38,40,62,96-116,121-138,145
+vanetza/security/certificate.cpp               140      131    93%   59,118,147,149,152,154,157,159,221
+vanetza/security/certificate.hpp                21       21   100%
+vanetza/security/certificate_cache.cpp          56       55    98%   80
+vanetza/security/certificate_cache.hpp           1        1   100%
+vanetza/security/certificate_provider.hpp
+                                                 2        1    50%   34
+vanetza/security/certificate_validator.hpp
+                                                 2        1    50%   21
+vanetza/security/decap_request.hpp               1        1   100%
+vanetza/security/default_certificate_validator.cpp
+                                               120      108    90%   58,66,94,114,138-139,142,160,201,212,231,236
+vanetza/security/delegating_security_entity.cpp
+                                                27       25    92%   15,17
+vanetza/security/ecc_point.cpp                 102       78    76%   26,28,55,57,91,94-95,97,144-148,150-152,166-167,175,175,175,177,177,177
+vanetza/security/ecdsa256.cpp                   19        9    47%   14,19-21,24,26,29,31,39,41
+vanetza/security/encryption_parameter.cpp
+                                                34       34   100%
+vanetza/security/header_field.cpp              186      185    99%   261
+vanetza/security/int_x.cpp                      21       21   100%
+vanetza/security/int_x.hpp                       7        7   100%
+vanetza/security/length_coding.cpp              42       42   100%
+vanetza/security/naive_certificate_provider.cpp
+                                               117      115    98%   27-28
+vanetza/security/null_certificate_provider.cpp
+                                                39        0     0%   8,10-19,21,23-29,31,33-41,43,45,47,50,52,55,58,61,63-64
+vanetza/security/null_certificate_validator.cpp
+                                                 7        7   100%
+vanetza/security/openssl_wrapper.cpp            70       55    78%   16,20,22,24-25,27,110,112-113,120,122-123,125,127-128
+vanetza/security/openssl_wrapper.hpp            12       12   100%
+vanetza/security/payload.cpp                    29       25    86%   23,25-27
+vanetza/security/persistence.cpp                44       35    79%   23,41,43,45-48,50-51
+vanetza/security/public_key.cpp                 68       64    94%   77-78,102-103
+vanetza/security/recipient_info.cpp             67       50    74%   20,23,47,49,78,80-82,84,125-129,131-133
+vanetza/security/region.cpp                    366      258    70%   34,36,38,40,42,44,57,59,62,64,67,69,72,74,77,79,87,89,97,99,102,104-106,109,111,139,141-144,147,149-152,154,200,202-205,207-209,292,294-296,298-300,302-303,393-406,413-414,437,439,441,443,445,447,474,487,489,505,508,511,514,529,531,533,535,537,539,541,543,580,593,595,599,601,606,632,635,644,646,649,651,654,663,666,669,673
+vanetza/security/region.hpp                     13       11    84%   32-33
+vanetza/security/secured_message.cpp            73       58    79%   61,63-69,88-91,93,95,120
+vanetza/security/secured_message.hpp            46       46   100%
+vanetza/security/security_entity.hpp             2        1    50%   39
+vanetza/security/serialization.cpp              20       20   100%
+vanetza/security/serialization.hpp             144      144   100%
+vanetza/security/sha.cpp                         5        5   100%
+vanetza/security/sign_header_policy.cpp         50       48    96%   52,78
+vanetza/security/sign_service.cpp               54       23    42%   54,56-60,62-65,67-75,78,80-90
+vanetza/security/signature.cpp                  98       67    68%   20,22,36,38,51,53,72,74-75,97,99-101,131-132,147,149-151,162-163,165-166,168,170,173,175,178,180,192,194
+vanetza/security/signer_info.cpp               102       75    73%   31,33,41,43-45,71,73,82,84-86,88,121,123-124,134,136-138,140-142,174,176-178
+vanetza/security/static_certificate_provider.cpp
+                                                14       12    85%   25,27
+vanetza/security/subject_attribute.cpp         127      117    92%   29,31,102,104,143,146,203-204,206-207
+vanetza/security/subject_attribute.hpp           5        5   100%
+vanetza/security/subject_info.cpp               19       19   100%
+vanetza/security/trailer_field.cpp              38       34    89%   72-73,78,83
+vanetza/security/trust_store.cpp                13       11    84%   11,28
+vanetza/security/trust_store.hpp                 1        1   100%
+vanetza/security/validity_restriction.cpp
+                                               119      113    95%   83,85,88,90,178-179
+vanetza/security/validity_restriction.hpp
+                                                 7        7   100%
+vanetza/security/verify_service.cpp            204      186    91%   139-140,152,196-197,201-202,213-215,222-223,234-236,265-266,309
+vanetza/security/verify_service.hpp              1        1   100%
+------------------------------------------------------------------------------
+TOTAL                                         3616     2971    82%
+------------------------------------------------------------------------------

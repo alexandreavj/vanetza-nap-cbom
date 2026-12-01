@@ -1,0 +1,31 @@
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_RAND_fetch               | 2026-11-30 22:27:05 | 21201  | SEED-SRC                  | next=0xb6d4cdd896d0      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_RAND_fetch               | 2026-11-30 22:27:05 | 21201  | CTR-DRBG                  | next=0xb6d4cdd88530      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_RAND_fetch               | 2026-11-30 22:27:05 | 21201  | CTR-DRBG                  | next=0xb6d4cdd88530      
+openssl_all      | uprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_EncryptInit_ex              | 2026-11-30 22:27:05 | 21201  | nan                       | prev=0xb6d4cddb1070      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_CIPHER_fetch             | 2026-11-30 22:27:05 | 21201  | id-aes256-GCM             | next=0xb6d4cdd95680      
+openssl_all      | uprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_EncryptInit_ex              | 2026-11-30 22:27:05 | 21201  | nan                       | prev=0xb6d4cddb1070      
+openssl_all      | uprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_DecryptInit_ex              | 2026-11-30 22:27:05 | 21201  | nan                       | prev=0xb6d4cddb1070      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_CIPHER_fetch             | 2026-11-30 22:27:05 | 21201  | id-aes256-GCM             | next=0xb6d4cdd95680      
+openssl_all      | uprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_DecryptInit_ex              | 2026-11-30 22:27:05 | 21201  | nan                       | prev=0xb6d4cddb1070      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA256                    | next=0xb6d4cddb3150      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MAC_fetch                | 2026-11-30 22:27:05 | 21201  | HMAC                      | next=0xb6d4cddbba40      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA256                    | next=0xb6d4cddb3150      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_KEYMGMT_fetch            | 2026-11-30 22:27:05 | 21201  | rsaEncryption             | next=0xb6d4cddbe040      
+openssl_all      | uprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_PKEY_keygen_init            | 2026-11-30 22:27:05 | 21201  | nan                       | prev=0xb6d4cddca0b0      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_RAND_fetch               | 2026-11-30 22:27:05 | 21201  | CTR-DRBG                  | next=0xb6d4cdd88530      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_PKEY_CTX_new             | 2026-11-30 22:27:05 | 21201  | EVP_PKEY_CTX_new          | prev=0xb6d4cddca1b0      , next=0xb6d4cddca0b0      
+openssl_all      | uprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_PKEY_encrypt_init           | 2026-11-30 22:27:05 | 21201  | nan                       | prev=0xb6d4cddca0b0      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_ASYM_CIPHER_fetch        | 2026-11-30 22:27:05 | 21201  | RSA                       | next=0xb6d4cddcbf90      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA1                      | next=0xb6d4cddb2720      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA256                    | next=0xb6d4cddb3150      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_PKEY_CTX_new             | 2026-11-30 22:27:05 | 21201  | EVP_PKEY_CTX_new          | prev=0xb6d4cddca1b0      , next=0xb6d4cddca0b0      
+openssl_all      | uprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_PKEY_decrypt_init           | 2026-11-30 22:27:05 | 21201  | nan                       | prev=0xb6d4cddca0b0      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_ASYM_CIPHER_fetch        | 2026-11-30 22:27:05 | 21201  | RSA                       | next=0xb6d4cddcbf90      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA1                      | next=0xb6d4cddb2720      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA256                    | next=0xb6d4cddb3150      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_SIGNATURE_fetch          | 2026-11-30 22:27:05 | 21201  | RSA                       | next=0xb6d4cddd2740      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA256                    | next=0xb6d4cddb3150      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_SIGNATURE_fetch          | 2026-11-30 22:27:05 | 21201  | RSA                       | next=0xb6d4cddd2740      
+openssl_all      | uretprobe:/usr/lib/aarch64-linux-gnu/libcrypto.so.3:EVP_MD_fetch                 | 2026-11-30 22:27:05 | 21201  | SHA256                    | next=0xb6d4cddb3150      
+
+

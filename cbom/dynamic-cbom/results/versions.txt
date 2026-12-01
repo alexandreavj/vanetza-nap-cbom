@@ -1,0 +1,10 @@
+date:           2026-11-30 22:27:04 +0000
+vanetza:        63f81a91fdf4bf859e69691e406ecb06fa6c2ed6
+  build:        cmake -DCMAKE_BUILD_TYPE=Release -DVANETZA_WITH_OPENSSL=ON -DBUILD_TESTS=ON -DBUILD_CERTIFY=ON -DCMAKE_CXX_FLAGS=-include cstdint
+  patch:        'add_subdirectory(tools/socktap)' removed from the build copy (tools/socktap is out of scope and not built)
+dynamic-cbom:   9ba070cdf07ffd24dffb14673fa4d9eb03473f40
+bpftrace:       bpftrace v0.25.0
+openssl:        3.5.5
+kernel:         7.0.0-44-generic aarch64
+cmake:          cmake version 4.2.3
+g++:            g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0

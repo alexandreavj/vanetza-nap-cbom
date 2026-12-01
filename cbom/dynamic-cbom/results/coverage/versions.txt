@@ -1,0 +1,7 @@
+date:           2026-11-30 22:31:31 +0000
+vanetza:        63f81a91fdf4bf859e69691e406ecb06fa6c2ed6
+  build:        cmake -DCMAKE_BUILD_TYPE=Release -DVANETZA_WITH_OPENSSL=ON -DBUILD_TESTS=ON -DBUILD_CERTIFY=ON -DCMAKE_CXX_FLAGS=-include cstdint --coverage -DCMAKE_CXX_FLAGS_RELEASE=-O0 -g -DNDEBUG
+  scope:        vanetza/security, tools/certify (tests under vanetza/security/tests are not measured)
+gcov:           gcov (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+gcovr:          gcovr 8.8
+workloads:      E1 = the security unit tests, E2 = the certify commands, E3 = both (merged)

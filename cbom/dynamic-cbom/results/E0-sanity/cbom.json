@@ -1,0 +1,128 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:b683fb7a-a148-47f6-9203-da9016eea96a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-30T22:27:08Z",
+    "tools": {
+      "components": [],
+      "services": []
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "a7196942-eeb0-40bd-a160-2a3a5555bbc7",
+      "name": "CTR-DRBG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "stream-cipher",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "2b196fc8-6eec-4e00-a2e9-33f9c080ab39",
+      "name": "CTR-DRBG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "rng",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c985ca9e-865d-42bb-a489-82e8f4d3c444",
+      "name": "ID-AES256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "a4568d36-1722-410e-9159-8a8cff037a3a",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "861b7504-8405-48ba-8c46-56bf958acfea",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt"
+          ],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "69a77cf0-fe38-49da-b531-271fd352e6a3",
+      "name": "SEED-SRC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "rng",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "b5d95508-9f22-4631-8410-69c5d377857e",
+      "name": "SHA1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "843cedd3-3bbe-4472-a615-9f4ec847dc4a",
+      "name": "SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [],
+          "parameterSetIdentifier": null
+        }
+      }
+    }
+  ]
+}
