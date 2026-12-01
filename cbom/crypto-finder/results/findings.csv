@@ -1,0 +1,16 @@
+experiment,rule,file,line,match
+E1-baseline,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level,vanetza/security/backend_openssl.cpp,160,"openssl::check(EC_POINT_mul(group, pub, prv, nullptr, nullptr, ctx));"
+E1-baseline,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level,vanetza/security/openssl_wrapper.cpp,115,Key::Key(int nid) : eckey(EC_KEY_new_by_curve_name(nid))
+E1-baseline,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/backend_openssl.cpp,39,"ECDSA_SIG_get0(signature, &sig_r, &sig_s);"
+E1-baseline,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/openssl_wrapper.cpp,90,Signature::Signature(const EcdsaSignature& ecdsa) : signature(ECDSA_SIG_new())
+E1-baseline,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/openssl_wrapper.cpp,101,"ECDSA_SIG_set0(signature, bn_r.move(), bn_s.move());"
+E2-no-default-exclusions,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level,vanetza/security/backend_openssl.cpp,160,"openssl::check(EC_POINT_mul(group, pub, prv, nullptr, nullptr, ctx));"
+E2-no-default-exclusions,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level,vanetza/security/openssl_wrapper.cpp,115,Key::Key(int nid) : eckey(EC_KEY_new_by_curve_name(nid))
+E2-no-default-exclusions,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/backend_openssl.cpp,39,"ECDSA_SIG_get0(signature, &sig_r, &sig_s);"
+E2-no-default-exclusions,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/openssl_wrapper.cpp,90,Signature::Signature(const EcdsaSignature& ecdsa) : signature(ECDSA_SIG_new())
+E2-no-default-exclusions,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/openssl_wrapper.cpp,101,"ECDSA_SIG_set0(signature, bn_r.move(), bn_s.move());"
+E3-include-tests,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level,vanetza/security/backend_openssl.cpp,160,"openssl::check(EC_POINT_mul(group, pub, prv, nullptr, nullptr, ctx));"
+E3-include-tests,openssl.algorithm.key-agree.ecdh.c.openssl.algorithm.key-agree.ecdh.low-level,vanetza/security/openssl_wrapper.cpp,115,Key::Key(int nid) : eckey(EC_KEY_new_by_curve_name(nid))
+E3-include-tests,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/backend_openssl.cpp,39,"ECDSA_SIG_get0(signature, &sig_r, &sig_s);"
+E3-include-tests,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/openssl_wrapper.cpp,90,Signature::Signature(const EcdsaSignature& ecdsa) : signature(ECDSA_SIG_new())
+E3-include-tests,openssl.algorithm.signature.ecdsa.c.openssl.algorithm.signature.ecdsa.low-level,vanetza/security/openssl_wrapper.cpp,101,"ECDSA_SIG_set0(signature, bn_r.move(), bn_s.move());"

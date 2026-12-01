@@ -1,0 +1,8 @@
+[90m10:23PM[0m [33mWRN[0m [1mDefault directory exclusions are disabled. Language detection will walk the full tree (including node_modules, vendor, dist, etc.), which may significantly increase scan time. Use --exclude node_modules --exclude vendor to re-add specific directories.[0m
+
+# Scan Summary
+
+ • Files with findings: 2
+ • Total crypto assets: 5
+ • Output: /home/alexandrejacob/Documents/CybLab/vanetza-nap-cbom/cbom/crypto-finder/results/E2-no-default-exclusions/findings.json
+
