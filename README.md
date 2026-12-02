@@ -54,7 +54,7 @@ Left out of the scope:
   API. It also needs several third-party libraries (Zenoh, Fast-DDS, prometheus-cpp, mosquitto, libgps), so it is
   not built for the run-time experiments either.
 
-## Structure of the CBOM part
+## Structure of `cbom` folder
 
 The benchmark lives in the `cbom/` folder. Each tool has its own folder with a script that installs the tool and
 runs its experiments.
@@ -103,7 +103,7 @@ does not use `INSTALL_DEPS` or `ONLY`; it has its own settings (see its section)
 
 ## Implemented tools
 
-Two source analysis tools and one run-time tool are implemented so far.
+Two source analysis tools and one run-time tool are implemented, as well as an LLM-assisted approach.
 
 ### sonar-cryptography
 
